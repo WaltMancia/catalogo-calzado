@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { fetchCatalog } from './services/catalogApi';
 import CategoryFilterBar from './components/CategoryFilterBar';
 import ProductCard from './components/ProductCard';
+import ProductModal from './components/ProductModal';
 import CatalogSkeleton from './components/CatalogSkeleton';
 import './styles/catalog.css';
 
@@ -17,6 +18,7 @@ function App() {
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
   const [activeCategory, setActiveCategory] = useState('Todos');
+  const [selectedItem, setSelectedItem] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
   const [reloadCount, setReloadCount] = useState(0);
@@ -43,7 +45,10 @@ function App() {
         setError(null);
       } catch (err) {
         if (isCancelled) return;
-        setError(err?.message || 'Ocurrió un problema al cargar el catálogo.');
+        setError(
+          err?.message ||
+            'No pudimos conectar con el catálogo. Verifica tu conexión e inténtalo nuevamente.'
+        );
       } finally {
         if (!isCancelled) {
           setIsLoading(false);
@@ -58,12 +63,6 @@ function App() {
     };
   }, [reloadCount]);
 
-  const handleRetry = () => {
-    setIsLoading(true);
-    setError(null);
-    setReloadCount((count) => count + 1);
-  };
-
   useEffect(() => {
     const handleScroll = () => {
       setShowScrollTop(window.scrollY > 480);
@@ -71,6 +70,20 @@ function App() {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const handleRetry = () => {
+    setIsLoading(true);
+    setError(null);
+    setReloadCount((count) => count + 1);
+  };
+
+  const handleSelectProduct = useCallback((product, index) => {
+    setSelectedItem({ product, index });
+  }, []);
+
+  const handleCloseModal = useCallback(() => {
+    setSelectedItem(null);
   }, []);
 
   const categoryCounts = useMemo(() => {
@@ -144,7 +157,7 @@ function App() {
           )}
 
           <p className="catalog-header__subtitle">
-            Descubre cada diseño con sus tonos disponibles, tallas y precios en nuestras fichas.
+            Toca cualquier diseño para verlo en grande o pide tu talla directo por WhatsApp.
           </p>
         </div>
       </header>
@@ -166,14 +179,14 @@ function App() {
             <div className="catalog-state__icon" aria-hidden="true">
               ♡
             </div>
-            <h2 className="catalog-state__title">No pudimos cargar el catálogo</h2>
+            <h2 className="catalog-state__title">¡Ups! Problema de conexión</h2>
             <p className="catalog-state__message">{error}</p>
             <button
               type="button"
               className="catalog-state__btn"
               onClick={handleRetry}
             >
-              Intentar de nuevo
+              Reintentar
             </button>
           </section>
         ) : (
@@ -236,6 +249,7 @@ function App() {
                     key={product.id ?? `${product.name}-${index}`}
                     product={product}
                     index={index}
+                    onSelect={handleSelectProduct}
                   />
                 ))}
               </section>
@@ -271,6 +285,15 @@ function App() {
             />
           </svg>
         </button>
+      )}
+
+      {selectedItem && (
+        <ProductModal
+          key={selectedItem.product.id ?? selectedItem.index}
+          product={selectedItem.product}
+          productIndex={selectedItem.index}
+          onClose={handleCloseModal}
+        />
       )}
     </div>
   );
