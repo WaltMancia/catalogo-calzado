@@ -1,19 +1,33 @@
-# React + Vite
+# Catálogo de Calzado
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Catálogo web responsivo mobile-first construido con **React + Vite**, conectado dinámicamente a Google Drive (vía Google Apps Script) con filtros por categoría, vista previa ampliada 9:16 y pedidos directos por WhatsApp.
 
-Currently, two official plugins are available:
+## Variables de entorno
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Crea un archivo `.env.local` tomando como base `.env.example`:
 
-## React Compiler
+```env
+VITE_CATALOG_API_URL=https://script.google.com/macros/s/TU_DEPLOYMENT_ID/exec
+VITE_WHATSAPP_NUMBER=50200000000
+VITE_PROPIETARIA=MARIA FERNANDA
+```
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Scripts
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+```bash
+npm install
+npm run dev      # Servidor de desarrollo
+npm run lint     # Verificación ESLint
+npm run build    # Compilación para producción en dist/
+npm run preview  # Vista previa local del build de producción
+```
 
-## Expanding the ESLint configuration
+## Despliegue en Vercel
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Importa este repositorio en [Vercel](https://vercel.com/new).
+2. Vercel detectará automáticamente **Vite** mediante `vercel.json` (`npm run build` → `dist`).
+3. En **Project Settings → Environment Variables**, agrega:
+   - `VITE_CATALOG_API_URL`
+   - `VITE_WHATSAPP_NUMBER`
+   - `VITE_PROPIETARIA`
+4. Haz clic en **Deploy**.

@@ -1,8 +1,8 @@
-const API_URL = import.meta.env.VITE_CATALOG_API_URL;
+const API_URL = import.meta.env.VITE_CATALOG_API_URL?.trim();
 
 export async function fetchCatalog() {
   if (!API_URL) {
-    throw new Error("Falta definir VITE_CATALOG_API_URL en .env.local");
+    throw new Error("Falta definir VITE_CATALOG_API_URL en las variables de entorno");
   }
 
   const response = await fetch(API_URL);
