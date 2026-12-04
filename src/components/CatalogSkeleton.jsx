@@ -7,7 +7,7 @@ function CatalogSkeleton() {
       role="status"
       aria-live="polite"
       aria-busy="true"
-      aria-label="Cargando catálogo de calzado"
+      aria-label="Cargando catálogo de Blooming Store Gt"
     >
       <span className="sr-only">Cargando modelos del catálogo...</span>
 

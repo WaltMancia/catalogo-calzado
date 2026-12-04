@@ -6,12 +6,21 @@ import ProductModal from './components/ProductModal';
 import CatalogSkeleton from './components/CatalogSkeleton';
 import './styles/catalog.css';
 
+const STORE_NAME = 'Blooming Store Gt';
+const DEFAULT_OWNER = 'María Fernanda';
+
 function formatOwnerName(rawName) {
-  if (!rawName || typeof rawName !== 'string') return '';
-  return rawName
-    .trim()
+  if (!rawName || typeof rawName !== 'string') return DEFAULT_OWNER;
+  const trimmed = rawName.trim();
+  if (!trimmed) return DEFAULT_OWNER;
+
+  const formatted = trimmed
     .toLowerCase()
-    .replace(/\b\p{L}/gu, (letter) => letter.toUpperCase());
+    .split(/\s+/)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+
+  return formatted.replace(/^Maria\b/, 'María');
 }
 
 function App() {
@@ -125,36 +134,19 @@ function App() {
     <div className="catalog-app">
       <header className="catalog-header">
         <div className="catalog-header__inner">
-          <div className="catalog-header__ornament">
-            <svg
-              className="catalog-header__bow"
-              viewBox="0 0 32 32"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M16 15.2C13.3 11.2 7.5 9.3 6.4 13.1C5.6 15.9 9.9 18.4 15 16.8C15.4 16.6 15.7 16.4 16 16.1C16.3 16.4 16.6 16.6 17 16.8C22.1 18.4 26.4 15.9 25.6 13.1C24.5 9.3 18.7 11.2 16 15.2Z"
-                fill="#FFD6DE"
-                stroke="#B02A5F"
-                strokeWidth="1.6"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M14.7 17.3L10.8 23.6M17.3 17.3L21.2 23.6"
-                stroke="#B02A5F"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-              <circle cx="16" cy="15.8" r="2" fill="#B02A5F" />
-            </svg>
-            <span>Nueva Colección</span>
+          <div className="catalog-header__logo-wrap">
+            <img
+              src="/logo.png"
+              alt={`Logo de ${STORE_NAME}`}
+              width="120"
+              height="120"
+              className="catalog-header__logo"
+            />
           </div>
 
-          <h1 className="catalog-header__title">Catálogo de Calzado</h1>
+          <h1 className="catalog-header__title">{STORE_NAME}</h1>
 
-          {ownerName && (
-            <p className="catalog-header__signature">por {ownerName}</p>
-          )}
+          <p className="catalog-header__signature">por {ownerName}</p>
 
           <p className="catalog-header__subtitle">
             Toca cualquier diseño para verlo en grande o pide tu talla directo por WhatsApp.
@@ -259,12 +251,18 @@ function App() {
       </main>
 
       <footer className="catalog-footer">
-        <p className="catalog-footer__brand">
-          Catálogo de Calzado{ownerName ? ` · ${ownerName}` : ''}
-        </p>
-        <p className="catalog-footer__note">
-          Modelos actualizados directamente desde nuestra colección
-        </p>
+        <div className="catalog-footer__brand-row">
+          <img
+            src="/logo.png"
+            alt=""
+            width="32"
+            height="32"
+            className="catalog-footer__logo"
+            aria-hidden="true"
+          />
+          <p className="catalog-footer__brand">{STORE_NAME}</p>
+        </div>
+        <p className="catalog-footer__love">Hecho con ❤️ por {ownerName}</p>
       </footer>
 
       {showScrollTop && (

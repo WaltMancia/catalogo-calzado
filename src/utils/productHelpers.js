@@ -32,7 +32,7 @@ export function buildWhatsAppOrderUrl(product, displayTitle) {
   const modelLine = displayTitle ? `Modelo: ${displayTitle}\n` : '';
 
   const message =
-    `¡Hola! Me interesa pedir este calzado del catálogo:\n` +
+    `¡Hola! Me interesa pedir este calzado de Blooming Store Gt:\n` +
     `• Categoría: ${category}\n` +
     (modelLine ? `• ${modelLine}` : '') +
     (imageUrl ? `• Foto del modelo: ${imageUrl}\n` : '') +

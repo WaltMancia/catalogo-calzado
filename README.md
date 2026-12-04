@@ -1,6 +1,6 @@
-# Catálogo de Calzado
+# Blooming Store Gt
 
-Catálogo web responsivo mobile-first construido con **React + Vite**, conectado dinámicamente a Google Drive (vía Google Apps Script) con filtros por categoría, vista previa ampliada 9:16 y pedidos directos por WhatsApp.
+Catálogo web responsivo mobile-first para **Blooming Store Gt** (por María Fernanda), construido con **React + Vite** y conectado dinámicamente a Google Drive (vía Google Apps Script) con filtros por categoría, vista previa ampliada 9:16 y pedidos directos por WhatsApp.
 
 ## Variables de entorno
 
@@ -9,7 +9,7 @@ Crea un archivo `.env.local` tomando como base `.env.example`:
 ```env
 VITE_CATALOG_API_URL=https://script.google.com/macros/s/TU_DEPLOYMENT_ID/exec
 VITE_WHATSAPP_NUMBER=50200000000
-VITE_PROPIETARIA=MARIA FERNANDA
+VITE_PROPIETARIA=MARÍA FERNANDA
 ```
 
 ## Scripts

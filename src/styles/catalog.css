@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Catálogo de Calzado - Diseño Mobile-First Boutique Rosa Pastel
+   Blooming Store Gt - Diseño Mobile-First Boutique Rosa Pastel
    ========================================================================== */
 
 .catalog-app {
@@ -28,26 +28,26 @@
   gap: 0.45rem;
 }
 
-.catalog-header__ornament {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.3rem 0.9rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-accent);
-  color: var(--brand-primary);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  box-shadow: 0 4px 14px -6px rgba(176, 42, 95, 0.22);
+.catalog-header__logo-wrap {
+  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffffff 0%, #ffe6ec 100%);
+  box-shadow:
+    0 10px 28px -10px rgba(176, 42, 95, 0.28),
+    0 0 0 1px rgba(255, 214, 222, 0.9);
+  margin-bottom: 0.2rem;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.catalog-header__bow {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
+.catalog-header__logo-wrap:hover {
+  transform: scale(1.03);
+}
+
+.catalog-header__logo {
+  width: clamp(92px, 24vw, 124px);
+  height: clamp(92px, 24vw, 124px);
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .catalog-header__title {
@@ -799,19 +799,38 @@
   text-align: center;
   border-top: 1px solid var(--border-accent);
   background: linear-gradient(to top, rgba(255, 214, 222, 0.35), transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.catalog-footer__brand-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.catalog-footer__logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 12px -4px rgba(176, 42, 95, 0.25);
 }
 
 .catalog-footer__brand {
   font-family: var(--font-serif);
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-size: 1.15rem;
+  font-weight: 700;
   color: var(--brand-primary);
 }
 
-.catalog-footer__note {
-  margin-top: 0.3rem;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+.catalog-footer__love {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-body);
 }
 
 /* ---------- Animaciones ---------- */
